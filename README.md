@@ -1,11 +1,12 @@
+# Celebrity Detector AI | CircleCI K8s GCP-GKE
+
 ### ✅ Pre-Deployment Checklist
 
 Check that you have done the following before moving to the CircleCI deployment part:
 
-1. ✅ Dockerfile  
-2. ✅ Kubernetes Deployment file  
+1. ✅ Dockerfile
+2. ✅ Kubernetes Deployment file
 3. ✅ Code Versioning using GitHub
-
 
 ### ✅ Enable Required GCP APIs
 
@@ -16,17 +17,17 @@ In the left pane → **APIs & Services** → **Library**
 
 Enable the following:
 
-- Kubernetes Engine API  
-- Container Registry API  
-- Compute Engine API  
-- Cloud Build API  
-- Cloud Storage API  
+- Kubernetes Engine API
+- Container Registry API
+- Compute Engine API
+- Cloud Build API
+- Cloud Storage API
 - IAM API
-
 
 ### ✅ Create GKE Cluster and Artifact Registry
 
 1. **Create GKE Cluster:**
+
    - Go to your GCP Console and search for **GKE**.
    - Create a new cluster with a name of your choice.
    - In the **Networking** tab, provide the necessary access/configurations.
@@ -35,17 +36,17 @@ Enable the following:
    - In the GCP Console, search for **Artifact Registry**.
    - Create a new Artifact Registry with a name of your choice.
 
-
 ### ✅ Create a Service Account and Configure Access
 
 1. **Create a Service Account** in your GCP Console.
 
 2. **Assign the following roles:**
-   - Storage Object Admin  
-   - Storage Object Viewer  
-   - Owner  
-   - Artifact Registry Admin  
-   - Artifact Registry Writer  
+
+   - Storage Object Admin
+   - Storage Object Viewer
+   - Owner
+   - Artifact Registry Admin
+   - Artifact Registry Writer
 
 3. **Download the key** as a `.json` file.
 
@@ -65,7 +66,6 @@ cat gcp-key.json | base64 -w 0
 
 Copy the output and use it as needed in environment variables or CircleCI secrets.
 
-
 ### ✅ Set Up CircleCI Configuration
 
 1. **Create the CircleCI config file:**
@@ -82,32 +82,34 @@ Copy the output and use it as needed in environment variables or CircleCI secret
    - You can sign up using your **Google account**.
    - After creating the account, connect it to **GitHub** to access your repositories.
 
-
 ### ✅ Connect Project to CircleCI and Set Environment Variables
 
 1. **Open CircleCI** and go to the **Projects** section.
 
 2. **Connect CircleCI to your GitHub account:**
+
    - Authorize CircleCI to access your GitHub repositories.
 
 3. **Select your project repository**:
+
    - CircleCI will automatically detect the `.circleci/config.yml` file.
 
 4. **Configure project settings:**
+
    - Set up **triggers** and **pipelines** as shown in the course video.  
-   *(Refer to the course video for exact configurations.)*
+     _(Refer to the course video for exact configurations.)_
 
 5. **Add Environment Variables** under **Project Settings → Environment Variables**:
 
-   - `GCLOUD_SERVICE_KEY` — your Base64-encoded GCP key  
-   - `GOOGLE_PROJECT_ID` — your GCP project ID  
-   - `GKE_CLUSTER` — your GKE cluster name  
+   - `GCLOUD_SERVICE_KEY` — your Base64-encoded GCP key
+   - `GOOGLE_PROJECT_ID` — your GCP project ID
+   - `GKE_CLUSTER` — your GKE cluster name
    - `GOOGLE_COMPUTE_REGION` — your compute region
-
 
 ### ✅ Set Up LLMOps Secrets in GKE using kubectl
 
 1. **Access your GKE cluster:**
+
    - Open your GKE Console.
    - Go to **Workloads** → Click on your workload.
    - Open the **kubectl terminal**.
@@ -130,7 +132,6 @@ Copy the output and use it as needed in environment variables or CircleCI secret
    ```
 
    > This secret will be referenced in your Kubernetes deployment file to securely fetch the `GROQ_API_KEY`.
-
 
 ### ✅ Trigger CircleCI Pipeline
 
